@@ -24,8 +24,6 @@ if __name__ == "__main__":
 
     node_id = int(sys.argv[1])
 
-    host = NODES[node_id][0]
-
     port = NODES[node_id][1]
 
     peers = {

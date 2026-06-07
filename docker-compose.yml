@@ -30,22 +30,29 @@ services:
       - ./keys:/app/keys
       - ./ledgers:/app/ledgers
 
-  adversary4:
+  node4:
     build: .
-    container_name: adversary4
-    command: python src/adversary.py 4
+    container_name: node4
+    command: python src/node.py 4
     ports:
       - "6004:6004"
     volumes:
       - ./keys:/app/keys
       - ./ledgers:/app/ledgers
 
+  # node5:
+  #   build: .
+  #   container_name: node5
+  #   command: python src/node.py 5
+  #   ports:
+  #     - "6005:6005"
+  #   volumes:
+  #     - ./keys:/app/keys
+  #     - ./ledgers:/app/ledgers
+
   node5:
     build: .
     container_name: node5
-    command: python src/node.py 5
+    command: python src/adversary.py 5
     ports:
       - "6005:6005"
-    volumes:
-      - ./keys:/app/keys
-      - ./ledgers:/app/ledgers
